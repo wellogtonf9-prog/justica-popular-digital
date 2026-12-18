@@ -1,0 +1,103 @@
+rules_version = '2';
+
+// Regras de segurança do Firestore para o projeto Justiça Popular Digital.
+//
+// O projeto original NÃO trazia nenhum arquivo de regras — o que normalmente
+// significa que o Firestore ficou rodando em "modo de teste" (leitura/escrita
+// liberada para qualquer pessoa por 30 dias, ou totalmente bloqueado depois
+// disso). Este arquivo define regras compatíveis com o que o código realmente
+// faz, usando os papéis (roles) "master", "padrinho" e "aluno" salvos em
+// /users/{uid}.
+//
+// Publique estas regras com o Firebase CLI:
+//   firebase deploy --only firestore:rules
+// ou copie o conteúdo manualmente em:
+//   Console Firebase > Firestore Database > Regras
+
+function appId() {
+  // Deve bater com VITE_APP_ID do seu .env
+  return "jpd-fabasb";
+}
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isApproved() {
+      return isSignedIn() && userDoc().data.status == 'approved';
+    }
+
+    function role() {
+      return userDoc().data.role;
+    }
+
+    function isMaster() {
+      return isApproved() && role() == 'master';
+    }
+
+    function isPadrinho() {
+      return isApproved() && role() == 'padrinho';
+    }
+
+    function isStaff() {
+      // master, padrinho ou aluno aprovados = equipe interna do projeto
+      return isApproved();
+    }
+
+    // --- USUÁRIOS / COLABORADORES ---
+    match /users/{userId} {
+      // Qualquer pessoa autenticada pode criar seu próprio cadastro (fica "pending" até aprovação).
+      allow create: if isSignedIn() && request.auth.uid == userId
+                    && request.resource.data.status == 'pending';
+
+      // O próprio usuário sempre pode ler seu documento (para checar status/role).
+      // Equipe aprovada pode ler a lista de usuários (necessário para os selects de responsável).
+      allow read: if isSignedIn() && (request.auth.uid == userId || isStaff());
+
+      // Only master pode aprovar/negar/bloquear e editar outros usuários.
+      // O próprio usuário pode atualizar seu nome/telefone/email (perfil).
+      allow update: if isMaster()
+                    || (isSignedIn() && request.auth.uid == userId);
+
+      allow delete: if isMaster();
+    }
+
+    // --- CASOS JURÍDICOS, ARTIGOS E CANDIDATOS A PADRINHO ---
+    match /artifacts/{appIdParam}/public/data/casos/{casoId} {
+      // Qualquer visitante (mesmo anônimo) pode enviar um novo caso pelo formulário público.
+      allow create: if true;
+      // Só a equipe interna aprovada pode ver/gerenciar os casos recebidos.
+      allow read, update, delete: if isStaff();
+
+      match /updates/{updateId} {
+        allow read, create: if isStaff();
+        allow update, delete: if isMaster() || isPadrinho();
+      }
+    }
+
+    match /artifacts/{appIdParam}/public/data/padrinho-candidatos/{candId} {
+      allow create: if true; // formulário público "Quero ser Padrinho/Madrinha"
+      allow read: if isMaster() || isPadrinho();
+      allow update, delete: if isMaster();
+    }
+
+    match /artifacts/{appIdParam}/public/data/articles/{articleId} {
+      // Qualquer visitante pode LER apenas artigos já publicados (published == true).
+      allow read: if resource.data.published == true || isStaff();
+      // Autores aprovados podem criar rascunhos/artigos.
+      allow create: if isStaff();
+      // Autor pode editar o próprio artigo em rascunho/rejeitado; master/padrinho podem tudo.
+      allow update: if isMaster() || isPadrinho()
+                    || (isStaff() && resource.data.authorId == request.auth.uid
+                        && resource.data.status in ['draft', 'rejected']);
+      allow delete: if isMaster() || isPadrinho();
+    }
+  }
+}

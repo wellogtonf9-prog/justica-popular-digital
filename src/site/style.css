@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8F9FA;
+    color: #343A40;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', serif;
+}
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #D4AF37; /* Gold accent color */
+    transition: width 0.3s ease;
+}
+.nav-link.active, .nav-link:hover {
+    color: #D4AF37;
+}
+.nav-link.active::after, .nav-link:hover::after {
+    width: 100%;
+}
+.btn-primary {
+    background-color: #D4AF37;
+    color: #102A43;
+    transition: all 0.3s ease;
+}
+.btn-primary:hover {
+    background-color: #c8a02a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.card-shadow {
+     box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+     transition: all 0.3s ease;
+}
+.card-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+.section {
+    display: none;
+}
+.section.active {
+    display: block;
+}
+[data-animate] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+[data-animate].visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* ----- CARROSSEL ----- */
+.carousel-slide {
+    display: none;
+}
+.carousel-slide.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+.carousel-prev, .carousel-next {
+    transition: background-color 0.3s ease;
+}
+.carousel-prev:hover, .carousel-next:hover {
+    background-color: #000000a0;
+}
+/* Alvo de toque maior em telas pequenas (melhoria de acessibilidade mobile) */
+@media (max-width: 640px) {
+    .carousel-prev, .carousel-next {
+        padding: 0.6rem;
+    }
+}
+
+/* Conteúdo de artigo no modal */
+.prose {
+     color: #374151;
+}
+.prose h1, .prose h2, .prose h3 {
+    color: #111827;
+    font-family: 'Merriweather', serif;
+}
+.prose a {
+    color: #3b82f6;
+    text-decoration: underline;
+}
+.prose blockquote {
+    border-left-color: #D4AF37;
+}
+
+/* LIGHTBOX */
+#lightbox-modal.flex {
+    display: flex;
+}
+#lightbox-image {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+/* Loading skeleton para os cards de artigos enquanto o Firestore carrega */
+.skeleton-card {
+    background: linear-gradient(90deg, #eef0f2 25%, #f7f8f9 37%, #eef0f2 63%);
+    background-size: 400% 100%;
+    animation: skeleton-loading 1.4s ease infinite;
+    border-radius: 0.75rem;
+    height: 220px;
+}
+@keyframes skeleton-loading {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+/* Foco visível para navegação por teclado (acessibilidade) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 2px;
+}

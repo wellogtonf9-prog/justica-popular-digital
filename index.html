@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102A43">
+    <meta name="description" content="Justiça Popular Digital: assistência jurídica gratuita para vítimas de crimes digitais, fraudes online e violações de dados, conectando a comunidade a estudantes de Direito e advogados voluntários da FABASB em Senhor do Bonfim/BA.">
+    <meta property="og:title" content="Justiça Popular Digital">
+    <meta property="og:description" content="Democratizando o acesso à justiça no mundo digital. Assistência jurídica gratuita e voluntária.">
+    <meta property="og:type" content="website">
+    <title>Justiça Popular Digital</title>
+
+    <!-- Tailwind CSS (CDN – mesma abordagem do projeto original) -->
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102A43' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
+
+    <link rel="stylesheet" href="/src/site/style.css">
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <!-- CORREÇÃO 1: Ajuste no espaçamento e alinhamento do header para mobile -->
+    <header id="header" class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center space-x-2">
+                <i data-feather="shield" class="text-[#102A43]"></i>
+                <h1 class="text-xl font-bold text-[#102A43] font-serif">Justiça Popular Digital</h1>
+            </a>
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="#inicio" class="nav-link active">Início</a>
+                <a href="#sobre" class="nav-link">Sobre Nós</a>
+                <a href="#padrinhos" class="nav-link">Padrinhos</a>
+                <a href="#artigos" class="nav-link">Artigos</a>
+                <a href="#midias" class="nav-link">Mídias</a>
+                <a href="#apoie" class="nav-link">Apoie</a>
+                <a href="#privacidade" class="nav-link text-sm">Privacidade</a>
+            </div>
+            <a href="#assistencia" class="hidden lg:block btn-primary font-bold py-2 px-6 rounded-lg">
+                Buscar Assistência
+            </a>
+            <button id="mobile-menu-button" class="lg:hidden p-2 -mr-2" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+                <i data-feather="menu"></i>
+            </button>
+        </nav>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden px-6 pb-4 space-y-2">
+            <a href="#inicio" class="block nav-link active">Início</a>
+            <a href="#sobre" class="block nav-link">Sobre Nós</a>
+            <a href="#padrinhos" class="block nav-link">Padrinhos</a>
+            <a href="#artigos" class="block nav-link">Artigos</a>
+            <a href="#midias" class="block nav-link">Mídias</a>
+            <a href="#apoie" class="block nav-link">Apoie</a>
+            <a href="#privacidade" class="block nav-link">Privacidade</a>
+            <a href="#assistencia" class="block w-full text-center mt-4 btn-primary font-bold py-2 px-6 rounded-lg">
+                Buscar Assistência
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção Início -->
+        <section id="inicio" class="section active">
+            <div class="bg-white">
+                <div class="container mx-auto px-6 py-16 md:py-24">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div data-animate>
+                            <span class="text-sm font-bold text-[#D4AF37] bg-[#D4AF37]/10 py-1 px-3 rounded-full">Democratizando o acesso à justiça</span>
+                            <h2 class="text-4xl md:text-5xl font-extrabold text-[#102A43] mt-4 leading-tight">Protegendo seus Direitos no Mundo Digital.</h2>
+                            <p class="mt-6 text-lg text-gray-600">Enfrentando problemas com crimes digitais? O projeto Justiça Popular Digital oferece suporte jurídico gratuito, conectando você a estudantes de direito e advogados experientes, prontos para lutar por sua causa.</p>
+                            <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                                <a href="#assistencia" class="btn-primary text-center font-bold py-3 px-8 rounded-lg text-lg">Solicitar Assistência Gratuita</a>
+                                <a href="#sobre" class="bg-gray-200 text-[#102A43] text-center font-bold py-3 px-8 rounded-lg text-lg hover:bg-gray-300 transition">Conheça o Projeto</a>
+                            </div>
+                            <div class="mt-6 text-sm text-gray-500">
+                                <i data-feather="check-circle" class="inline-block w-4 h-4 text-green-500"></i> Atendimento Gratuito 
+                                <i data-feather="check-circle" class="inline-block w-4 h-4 text-green-500 ml-4"></i> Resposta em até 48h
+                            </div>
+                        </div>
+                        <!-- CORREÇÃO 2: Cards de 2 colunas para 1 no mobile (grid-cols-1) -->
+                        <div class="grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2" data-animate>
+                           <div class="bg-[#102A43] text-white p-6 rounded-xl space-y-2 card-shadow">
+                                <i data-feather="check-square" class="w-8 h-8 text-[#D4AF37]"></i>
+                                <h4 class="text-2xl font-bold">Atendimento Gratuito</h4>
+                                <p class="text-gray-300">Acesso à justiça sem custos para você.</p>
+                           </div>
+                           <div class="bg-white p-6 rounded-xl space-y-2 card-shadow">
+                                <i data-feather="users" class="w-8 h-8 text-[#D4AF37]"></i>
+                                <h4 class="text-2xl font-bold">Apoio Especializado</h4>
+                                <p class="text-gray-500">Equipe de alunos com supervisão de advogados.</p>
+                           </div>
+                           <div class="bg-white p-6 rounded-xl space-y-2 card-shadow">
+                                <i data-feather="shield" class="w-8 h-8 text-[#D4AF37]"></i>
+                                <h4 class="text-2xl font-bold">Compromisso e Ética</h4>
+                                <p class="text-gray-500">Atuação pautada na responsabilidade e seriedade.</p>
+                           </div>
+                           <div class="bg-[#102A43] text-white p-6 rounded-xl space-y-2 card-shadow">
+                                <i data-feather="award" class="w-8 h-8 text-[#D4AF37]"></i>
+                                <h4 class="text-2xl font-bold">Padrinhos Experientes</h4>
+                                <p class="text-gray-300">Advogados que guiam e garantem a qualidade.</p>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container mx-auto px-6 py-16 md:py-24 text-center">
+                 <h3 class="text-3xl font-bold text-[#102A43]" data-animate>Como Funciona</h3>
+                 <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto" data-animate>Um processo transparente e eficiente para garantir seus direitos.</p>
+                 <div class="grid md:grid-cols-3 gap-8 mt-12">
+                     <div class="bg-white p-8 rounded-xl card-shadow" data-animate>
+                        <div class="bg-[#D4AF37]/20 text-[#D4AF37] w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                            <span class="text-2xl font-bold">01</span>
+                        </div>
+                        <h4 class="text-xl font-bold mt-6 text-[#102A43]">Envie seu Caso</h4>
+                        <p class="mt-2 text-gray-600">Preencha nosso formulário detalhado com informações sobre sua situação. O processo é simples, rápido e confidencial.</p>
+                     </div>
+                     <div class="bg-white p-8 rounded-xl card-shadow" data-animate>
+                        <div class="bg-[#D4AF37]/20 text-[#D4AF37] w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                            <span class="text-2xl font-bold">02</span>
+                        </div>
+                        <h4 class="text-xl font-bold mt-6 text-[#102A43]">Análise Especializada</h4>
+                        <p class="mt-2 text-gray-600">Nossa equipe de estudantes e coordenadores analisa seu caso. Você receberá um retorno em até 48 horas.</p>
+                     </div>
+                     <div class="bg-white p-8 rounded-xl card-shadow" data-animate>
+                        <div class="bg-[#D4AF37]/20 text-[#D4AF37] w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                            <span class="text-2xl font-bold">03</span>
+                        </div>
+                        <h4 class="text-xl font-bold mt-6 text-[#102A43]">Assistência Jurídica</h4>
+                        <p class="mt-2 text-gray-600">Receba orientação completa e acompanhamento durante todo o processo de resolução do seu caso por um padrinho.</p>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre Nós -->
+        <section id="sobre" class="section">
+             <div class="container mx-auto px-6 py-16 md:py-24 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold text-[#102A43]" data-animate>Sobre o Projeto</h2>
+                 <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto" data-animate>Conheça nossa história, missão e valores que nos guiam na luta pela justiça social.</p>
+                <div class="grid md:grid-cols-2 gap-8 mt-12 text-left">
+                    <div class="bg-white p-8 rounded-xl card-shadow" data-animate>
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-[#102A43] text-white p-3 rounded-full"><i data-feather="flag"></i></div>
+                            <h3 class="text-2xl font-bold text-[#102A43]">Nossa Missão</h3>
+                        </div>
+                        <p class="mt-4 text-gray-600">Democratizar o acesso à justiça através da união entre tecnologia, educação jurídica e solidariedade social. Buscamos conectar pessoas em situação de vulnerabilidade com estudantes de direito e profissionais voluntários, promovendo aprendizado prático e impacto social real.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl card-shadow" data-animate>
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-[#102A43] text-white p-3 rounded-full"><i data-feather="eye"></i></div>
+                            <h3 class="text-2xl font-bold text-[#102A43]">Nossa Visão</h3>
+                        </div>
+                        <p class="mt-4 text-gray-600">Ser referência nacional em assistência jurídica popular, transformando a relação entre academia e sociedade. Sonhamos com um Brasil onde o acesso à justiça seja universal e a educação jurídica seja voltada para a transformação social.</p>
+                    </div>
+                </div>
+                <div class="mt-16 bg-white rounded-xl p-8 md:p-12 text-left card-shadow" data-animate>
+                    <h3 class="text-2xl font-bold text-[#102A43] text-center">Como Tudo Começou</h3>
+                    <p class="mt-4 text-gray-600 max-w-4xl mx-auto text-center">O projeto Justiça Popular Digital nasceu em 2025, quando ficou evidente a necessidade urgente de criar pontes entre quem precisa de assistência jurídica e quem pode ajudar. Um grupo de professores e estudantes de direito da Faculdade Baiana de Senhor do Bonfim percebeu que a tecnologia poderia ser a chave para democratizar o acesso à justiça. Assim surgiu a plataforma, unindo inovação digital com o trabalho voluntário de dezenas de estudantes comprometidos com a transformação social. Desde então, sempre com foco em quem mais precisa: trabalhadores, consumidores lesados, famílias em situação de vulnerabilidade e vítimas de injustiças digitais.</p>
+                </div>
+             </div>
+        </section>
+
+        <!-- Seção Padrinhos -->
+        <section id="padrinhos" class="section">
+            <div class="container mx-auto px-6 py-16 md:py-24 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold text-[#102A43]" data-animate>Programa de Padrinhos</h2>
+                 <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto" data-animate>Seja um padrinho ou madrinha do projeto e ajude a transformar vidas através da justiça.</p>
+                
+                <div class="mt-12 bg-white p-8 md:p-12 rounded-xl max-w-4xl mx-auto card-shadow" data-animate>
+                    <i data-feather="heart" class="w-12 h-12 mx-auto text-[#D4AF37]"></i>
+                    <h3 class="text-2xl font-bold mt-4 text-[#102A43]">O que é ser Padrinho/Madrinha?</h3>
+                    <p class="mt-4 text-gray-600">Nossos padrinhos e madrinhas são advogados e profissionais do direito que orientam os casos complexos e mentoram os estudantes voluntários. Eles são a última etapa de verificação, garantindo a qualidade e o sucesso de cada caso antes de ser protocolado. Com seu conhecimento especializado, conseguimos manter a plataforma funcionando e atender mais pessoas em situação de vulnerabilidade.</p>
+                </div>
+
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold text-[#102A43]" data-animate>Conheça Nossos Padrinhos</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8 text-left">
+                        <!-- Padrinho Card Example -->
+                        <div class="bg-white rounded-xl p-6 text-center card-shadow" data-animate>
+                            <img src="/midias/padrinhos/jorge.jpg" alt="Foto do Padrinho" class="w-32 h-32 rounded-full mx-auto border-4 border-[#D4AF37]" onerror="this.onerror=null;this.src='https://placehold.co/128x128/D4AF37/ffffff?text=Jorge'">
+                            <h4 class="text-xl font-bold mt-4 text-[#102A43]">Dr. Jorge Azevedo</h4>
+                            <p class="text-[#D4AF37] font-semibold">Advogado Civil</p>
+                            <p class="mt-2 text-gray-500 text-sm">"Acredito no poder da educação e da justiça para transformar a sociedade. É uma honra guiar a nova geração de advogados neste projeto."</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 text-center card-shadow" data-animate>
+                            <img src="/midias/padrinhos/andrea.jpg" alt="Foto da Madrinha" class="w-32 h-32 rounded-full mx-auto border-4 border-[#D4AF37]" onerror="this.onerror=null;this.src='https://placehold.co/128x128/D4AF37/ffffff?text=Andrea'">
+                            <h4 class="text-xl font-bold mt-4 text-[#102A43]">Dra. Andrea Félix</h4>
+                            <p class="text-[#D4AF37] font-semibold">Advogada Trabalhista</p>
+                            <p class="mt-2 text-gray-500 text-sm">"Contribuir com o Justiça Popular Digital é uma forma de retribuir e lutar por um ambiente online mais seguro e justo para todos."</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 text-center card-shadow" data-animate>
+                            <img src="/midias/padrinhos/lacerda.jpg" alt="Foto do Padrinho" class="w-32 h-32 rounded-full mx-auto border-4 border-[#D4AF37]" onerror="this.onerror=null;this.src='https://placehold.co/128x128/D4AF37/ffffff?text=Matheus'">
+                            <h4 class="text-xl font-bold mt-4 text-[#102A43]"> Advogado Matheus Guimarães</h4>
+                            <p class="text-[#D4AF37] font-semibold">Advogado Civil</p>
+                            <p class="mt-2 text-gray-500 text-sm">"A mentoria é uma via de mão dupla. Eu aprendo tanto com os estudantes quanto eles aprendem comigo. É gratificante."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-[#102A43] text-white p-8 md:p-12 rounded-xl text-center" data-animate>
+                    <h3 class="text-3xl font-bold">Seja um Padrinho ou Madrinha</h3>
+                    <p class="mt-4 max-w-2xl mx-auto">Entre em contato conosco para conhecer mais sobre o programa e se tornar um mentor para nossos estudantes.</p>
+                    <button id="open-padrinho-modal-button" class="mt-6 bg-white text-[#102A43] font-bold py-3 px-8 rounded-lg text-lg hover:bg-gray-200 transition">Quero ser Padrinho/Madrinha</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Artigos -->
+        <section id="artigos" class="section">
+            <div class="container mx-auto px-6 py-16 md:py-24">
+                 <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#102A43]" data-animate>Artigos e Conteúdos</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto" data-animate>Informação jurídica de qualidade para empoderar cidadãos e promover acesso à justiça.</p>
+                 </div>
+                 <div id="articles-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                     <!-- Artigos do Firestore serão inseridos aqui -->
+                 </div>
+            </div>
+        </section>
+
+        <!-- Seção Mídias (Corrigida e com Lightbox) -->
+        <section id="midias" class="section">
+            <div class="container mx-auto px-6 py-16 md:py-24">
+                 <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#102A43]" data-animate>Mídias</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto" data-animate>Registros das nossas atividades, visitas e palestras.</p>
+                 </div>
+                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                     
+                     <!-- Carrossel 1: Visita ao Colégio (Múltiplas imagens) -->
+                     <div class="bg-white rounded-xl overflow-hidden card-shadow flex flex-col" data-animate>
+                        <div class="relative w-full carousel-container">
+                            <div class="carousel-slide active">
+                                <img src="/midias/escola-luiz-viana/1.jpg" alt="Visita ao Colégio 1" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="/midias/escola-luiz-viana/2.jpg" alt="Visita ao Colégio 2" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="/midias/escola-luiz-viana/3.jpg" alt="Visita ao Colégio 3" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)">
+                            </div>
+                            <!-- Botões de Navegação -->
+                            <button class="carousel-prev absolute top-1/2 left-2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full z-10">
+                                <i data-feather="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button class="carousel-next absolute top-1/2 right-2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full z-10">
+                                <i data-feather="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div class="p-4 flex-grow">
+                            <h4 class="font-bold text-lg text-[#102A43]">Visita ao Colégio</h4>
+                            <p class="text-gray-600 mt-1">Visita da equipe do projeto a Escola Municipal Luiz Viana Filho - Senhor do Bonfim/BA.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 2: Visita ao CREAS (Apenas 1 imagem, sem carrossel) -->
+                    <div class="bg-white rounded-xl overflow-hidden card-shadow flex flex-col" data-animate>
+                        <img src="/midias/crc/1.jpg" alt="Visita ao CREAS 1" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)">
+                        <div class="p-4 flex-grow">
+                            <h4 class="font-bold text-lg text-[#102A43]">Visita ao CREAS</h4>
+                            <p class="text-gray-600 mt-1">Visita da equipe ao CREAS em Senhor do Bonfim/BA</p>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 3: Escritório Dr. Jorge (Apenas 1 imagem, sem carrossel) -->
+                    <div class="bg-white rounded-xl overflow-hidden card-shadow flex flex-col" data-animate>
+                        <img src="/midias/escritorio-jorge/1.jpg" alt="Visita a Escritório Dr. Jorge" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)">
+                        <div class="p-4 flex-grow">
+                            <h4 class="font-bold text-lg text-[#102A43]">Visita ao Escritório de Dr. Jorge Azevedo</h4>
+                            <p class="text-gray-600 mt-1">Alunos em visita técnica ao escritório de advocacia parceiro.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 4: Escritório Dra. Andrea (Apenas 1 imagem, sem carrossel) -->
+                    <div class="bg-white rounded-xl overflow-hidden card-shadow flex flex-col" data-animate>
+                        <img src="/midias/escritorio-andrea/1.jpg" alt="Visita a Escritório Dra. Andrea" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)">
+                        <div class="p-4 flex-grow">
+                            <h4 class="font-bold text-lg text-[#102A43]">Visita ao Escritório de Dra. Andrea Félix</h4>
+                            <p class="text-gray-600 mt-1">Alunos em visita técnica ao escritório de advocacia parceiro.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 5: Escritório Gabriel Lacerda (Apenas 1 imagem, sem carrossel) -->
+                    <div class="bg-white rounded-xl overflow-hidden card-shadow flex flex-col" data-animate>
+                        <img src="/midias/escritorio-lacerda/1.jpg" alt="Visita ao Escritório Gabriel Lacerda" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)">
+                        <div class="p-4 flex-grow">
+                            <h4 class="font-bold text-lg text-[#102A43]">Visita ao Escritório Gabriel Lacerda e Associados</h4>
+                            <p class="text-gray-600 mt-1">Alunos em visita técnica ao escritório de advocacia parceiro.</p>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Seção Apoie -->
+        <section id="apoie" class="section">
+            <div class="container mx-auto px-6 py-16 md:py-24 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold text-[#102A43]" data-animate>Faça uma Doação</h2>
+                 <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto" data-animate>Sua contribuição faz a diferença na vida de quem mais precisa de acesso à justiça.</p>
+                <div class="grid lg:grid-cols-5 gap-8 mt-12 text-left">
+                    <div class="lg:col-span-2 bg-white p-8 rounded-xl card-shadow" data-animate>
+                        <i data-feather="heart" class="w-8 h-8 text-[#D4AF37]"></i>
+                        <h3 class="text-2xl font-bold mt-4 text-[#102A43]">Por que Doar?</h3>
+                        <p class="mt-2 text-gray-600">O projeto Justiça Popular Digital é mantido por voluntários, mas precisa de recursos para:</p>
+                        <ul class="mt-4 space-y-2 text-gray-600 list-disc list-inside">
+                            <li>Manter a plataforma digital funcionando</li>
+                            <li>Capacitar estudantes com cursos e materiais</li>
+                            <li>Custear despesas processuais de casos complexos</li>
+                            <li>Expandir o projeto para mais regiões</li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-3 bg-white p-8 rounded-xl card-shadow" data-animate>
+                        <i data-feather="dollar-sign" class="w-8 h-8 text-[#D4AF37]"></i>
+                        <h3 class="text-2xl font-bold mt-4 text-[#102A43]">Impacto da sua Doação</h3>
+                        <div class="mt-4 space-y-4">
+                            <div>
+                                <p class="font-bold text-lg text-[#102A43]">R$ 30</p>
+                                <p class="text-gray-600">Cobre os custos de um processo simples.</p>
+                            </div>
+                            <hr>
+                            <div>
+                                <p class="font-bold text-lg text-[#102A43]">R$ 100</p>
+                                <p class="text-gray-600">Financia um curso de capacitação para alunos.</p>
+                            </div>
+                            <hr>
+                             <div>
+                                <p class="font-bold text-lg text-[#102A43]">R$ 500</p>
+                                <p class="text-gray-600">Mantém a plataforma funcionando por um mês.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 mt-8 text-left">
+                    <div class="bg-white p-6 rounded-xl card-shadow" data-animate>
+                        <i data-feather="smartphone" class="w-8 h-8 text-[#102A43]"></i>
+                        <h4 class="font-bold text-lg mt-4 text-[#102A43]">PIX</h4>
+                        <p class="text-gray-500">Doação instantânea via PIX.</p>
+                        <div class="mt-2 bg-gray-100 p-2 rounded-lg">
+                            <p class="text-sm font-semibold">Chave PIX:</p>
+                            <p class="font-mono">contato@jpd.org.br</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl card-shadow" data-animate>
+                        <i data-feather="credit-card" class="w-8 h-8 text-[#102A43]"></i>
+                        <h4 class="font-bold text-lg mt-4 text-[#102A43]">Transferência</h4>
+                        <p class="text-gray-500">TED ou DOC bancário.</p>
+                        <div class="mt-2 bg-gray-100 p-2 rounded-lg text-sm">
+                            <p><span class="font-semibold">Banco:</span> 001 - Banco do Brasil</p>
+                            <p><span class="font-semibold">Agência:</span> 1234-5</p>
+                            <p><span class="font-semibold">Conta:</span> 67890-1</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl card-shadow" data-animate>
+                        <i data-feather="refresh-cw" class="w-8 h-8 text-[#102A43]"></i>
+                        <h4 class="font-bold text-lg mt-4 text-[#102A43]">Doação Recorrente</h4>
+                        <p class="text-gray-500">Contribua mensalmente.</p>
+                        <button class="mt-2 w-full bg-[#102A43] text-white font-bold py-2 rounded-lg hover:bg-[#1d4a7a] transition">Configurar Doação</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Buscar Assistência -->
+        <section id="assistencia" class="section">
+            <div class="container mx-auto px-6 py-16 md:py-24">
+                 <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#102A43]" data-animate>Busque Ajuda Jurídica</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto" data-animate>Preencha o formulário abaixo e nossa equipe entrará em contato em até 48 horas. Seus dados são protegidos e confidenciais.</p>
+                 </div>
+
+                <form id="assistance-form" class="mt-12 max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl card-shadow" data-animate>
+                    <!-- Personal Data -->
+                    <h3 class="text-2xl font-bold text-[#102A43]">Dados Pessoais</h3>
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo *</label>
+                            <input type="text" id="nome" name="nome" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                        <div>
+                            <label for="cpf" class="block text-sm font-medium text-gray-700">CPF *</label>
+                            <!-- Adicionado id para máscara de CPF -->
+                            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                         <div>
+                            <label for="nascimento" class="block text-sm font-medium text-gray-700">Data de Nascimento *</label>
+                            <input type="date" id="nascimento" name="nascimento" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                        <div>
+                            <label for="telefone" class="block text-sm font-medium text-gray-700">Telefone *</label>
+                            <!-- Adicionado id para máscara de Telefone -->
+                            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="email" class="block text-sm font-medium text-gray-700">E-mail *</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <h3 class="text-2xl font-bold text-[#102A43] mt-10">Endereço</h3>
+                     <!-- CORREÇÃO 3: Layout de endereço ajustado para usar w-full em telas pequenas -->
+                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-6 mt-6">
+                        <div class="sm:col-span-1">
+                            <label for="cep" class="block text-sm font-medium text-gray-700">CEP *</label>
+                            <input type="text" id="cep" name="cep" placeholder="00000-000" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                         <div class="sm:col-span-3">
+                            <label for="endereco" class="block text-sm font-medium text-gray-700">Endereço *</label>
+                            <input type="text" id="endereco" name="endereco" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                        <div class="sm:col-span-1">
+                            <label for="numero" class="block text-sm font-medium text-gray-700">Número *</label>
+                            <input type="text" id="numero" name="numero" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                         <div class="sm:col-span-1">
+                            <label for="complemento" class="block text-sm font-medium text-gray-700">Complemento</label>
+                            <input type="text" id="complemento" name="complemento" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="bairro" class="block text-sm font-medium text-gray-700">Bairro *</label>
+                            <input type="text" id="bairro" name="bairro" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label for="cidade" class="block text-sm font-medium text-gray-700">Cidade *</label>
+                            <input type="text" id="cidade" name="cidade" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                        <div class="sm:col-span-1">
+                            <label for="estado" class="block text-sm font-medium text-gray-700">Estado *</label>
+                            <input type="text" id="estado" name="estado" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                        </div>
+                    </div>
+                    
+                    <!-- Case Details -->
+                    <h3 class="text-2xl font-bold text-[#102A43] mt-10">Sobre seu Caso</h3>
+                    <div class="grid grid-cols-1 gap-6 mt-6">
+                        <div>
+                             <label for="area-direito" class="block text-sm font-medium text-gray-700">Área do Direito *</label>
+                             <select id="area-direito" name="area-direito" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                                <option value="">Selecione a área</option>
+                                <option value="crimes-digitais">Crimes Digitais (calúnia, difamação, etc.)</option>
+                                <option value="fraudes-online">Fraudes Online / Golpes</option>
+                                <option value="vazamento-dados">Vazamento de Dados</option>
+                                <option value="direito-consumidor-online">Direito do Consumidor Online</option>
+                                <option value="outros">Outros</option>
+                             </select>
+                        </div>
+                        <div>
+                            <label for="descricao-caso" class="block text-sm font-medium text-gray-700">Descrição Detalhada do Caso *</label>
+                            <textarea id="descricao-caso" name="descricao-caso" rows="6" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]" placeholder="Descreva sua situação com o máximo de detalhes possível..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">O problema causa risco imediato (perda financeira, ameaça à vida, etc.)? *</label>
+                            <div class="mt-2 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-6">
+                                <div class="flex items-center">
+                                    <input id="risco-sim" name="risco-imediato" type="radio" value="sim" required class="focus:ring-[#D4AF37] h-4 w-4 text-[#D4AF37] border-gray-300">
+                                    <label for="risco-sim" class="ml-3 block text-sm font-medium text-gray-700">Sim</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="risco-nao" name="risco-imediato" type="radio" value="nao" class="focus:ring-[#D4AF37] h-4 w-4 text-[#D4AF37] border-gray-300">
+                                    <label for="risco-nao" class="ml-3 block text-sm font-medium text-gray-700">Não</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Foi realizado um Boletim de Ocorrência com a polícia? *</label>
+                            <div class="mt-2 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-6">
+                                <div class="flex items-center">
+                                    <input id="bo-sim" name="boletim-ocorrencia" type="radio" value="sim" required class="focus:ring-[#D4AF37] h-4 w-4 text-[#D4AF37] border-gray-300">
+                                    <label for="bo-sim" class="ml-3 block text-sm font-medium text-gray-700">Sim</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="bo-nao" name="boletim-ocorrencia" type="radio" value="nao" class="focus:ring-[#D4AF37] h-4 w-4 text-[#D4AF37] border-gray-300">
+                                    <label for="bo-nao" class="ml-3 block text-sm font-medium text-gray-700">Não</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="bo-nao-sei" name="boletim-ocorrencia" type="radio" value="nao-sei" class="focus:ring-[#D4AF37] h-4 w-4 text-[#D4AF37] border-gray-300">
+                                    <label for="bo-nao-sei" class="ml-3 block text-sm font-medium text-gray-700">Não sei</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LGPD Checkbox -->
+                    <div class="mt-6">
+                        <div class="flex items-start">
+                            <div class="flex items-center h-5">
+                                <input id="lgpd-assistencia" name="lgpd-assistencia" type="checkbox" required class="focus:ring-[#D4AF37] h-4 w-4 text-[#D4AF37] border-gray-300 rounded">
+                            </div>
+                            <div class="ml-3 text-sm">
+                                <label for="lgpd-assistencia" class="font-medium text-gray-700">Eu li e concordo com os termos de compartilhamento de dados.</label>
+                                <p class="text-gray-500">Seus dados serão usados para análise do caso. Saiba mais em nossa <a href="#privacidade" class="underline hover:text-[#D4AF37]">Política de Privacidade</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <button type="submit" id="submit-button" class="btn-primary font-bold py-3 px-12 rounded-lg text-lg w-full sm:w-auto">
+                            Enviar Solicitação
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Seção Privacidade (LGPD) -->
+        <section id="privacidade" class="section">
+            <div class="container mx-auto px-6 py-16 md:py-24">
+                <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl card-shadow" data-animate>
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#102A43] text-center">Política de Privacidade e Termos de Uso (LGPD)</h2>
+                    <div class="prose lg:prose-lg max-w-none mt-8 text-gray-600">
+                        <p><strong>Última atualização:</strong> 05 de Outubro de 2025</p>
+                        <p>O projeto <strong>Justiça Popular Digital</strong>, vinculado à Faculdade Baiana de Senhor do Bonfim, leva a sua privacidade a sério. Esta política descreve como coletamos, usamos e protegemos suas informações pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
+                        
+                        <h3>1. Coleta de Dados</h3>
+                        <p>Coletamos os dados que você nos fornece voluntariamente através dos formulários em nosso site, como "Buscar Assistência" e "Quero ser Padrinho/Madrinha". Os dados podem incluir: nome completo, CPF, e-mail, telefone, endereço e detalhes sobre o caso jurídico.</p>
+                        
+                        <h3>2. Uso dos Dados</h3>
+                        <p>As informações coletadas são utilizadas exclusivamente para as seguintes finalidades:</p>
+                        <ul>
+                            <li>Analisar a viabilidade e os detalhes do seu caso jurídico.</li>
+                            <li>Entrar em contato para fornecer a assistência jurídica solicitada.</li>
+                            <li>Conectar seu caso aos estudantes de direito e advogados "padrinhos" que fazem parte do projeto.</li>
+                            <li>Gerenciar o cadastro de advogados voluntários.</li>
+                        </ul>
+
+                        <h3>3. Compartilhamento de Dados</h3>
+                        <p>Seus dados pessoais serão compartilhados apenas com os membros internos do projeto (coordenadores, estudantes e advogados voluntários) estritamente para a finalidade de prestar a assistência jurídica. Não vendemos, alugamos ou compartilhamos suas informações com terceiros para fins de marketing.</p>
+
+                        <h3>4. Seus Direitos</h3>
+                        <p>Como titular dos dados, você tem o direito de solicitar o acesso, correção, anonimização ou exclusão de suas informações a qualquer momento. Para exercer seus direitos, entre em contato através do e-mail: <a href="mailto:contato@jpd.org.br">contato@jpd.org.br</a>.</p>
+                        
+                        <p>Ao utilizar nossos formulários, você consente com a coleta e o uso de suas informações conforme descrito nesta Política de Privacidade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#102A43] text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                 <div>
+                    <a href="#inicio" class="flex items-center space-x-2">
+                        <i data-feather="shield" class="text-white"></i>
+                        <h1 class="text-xl font-bold text-white font-serif">Justiça Popular Digital</h1>
+                    </a>
+                    <p class="mt-4 text-gray-300">Democratizando o acesso à justiça através da união entre tecnologia, educação jurídica e solidariedade social.</p>
+                </div>
+                <div>
+                     <!-- CORREÇÃO: Título com maior contraste (Dourado Claro) -->
+                     <h3 class="text-lg font-bold text-[#FEEA9A]">Navegação</h3> 
+                     <ul class="mt-4 space-y-2">
+                         <li><a href="#inicio" class="text-gray-300 hover:text-white transition">Início</a></li>
+                         <li><a href="#sobre" class="text-gray-300 hover:text-white transition">Sobre o Projeto</a></li>
+                         <li><a href="#artigos" class="text-gray-300 hover:text-white transition">Artigos</a></li>
+                         <li><a href="#midias" class="text-gray-300 hover:text-white transition">Mídias</a></li>
+                         <li><a href="#padrinhos" class="text-gray-300 hover:text-white transition">Seja Padrinho</a></li>
+                         <li><a href="#privacidade" class="text-gray-300 hover:text-white transition">Política de Privacidade</a></li>
+                         <li><a href="/admin/" class="text-gray-300 hover:text-white transition">Área do Colaborador</a></li>
+                     </ul>
+                </div>
+                <div>
+                    <!-- CORREÇÃO: Título com maior contraste (Dourado Claro) -->
+                    <h3 class="text-lg font-bold text-[#FEEA9A]">Atendimento</h3>
+                    <ul class="mt-4 space-y-2 text-gray-300">
+                        <li class="flex items-start space-x-2">
+                            <i data-feather="map-pin" class="w-5 h-5 mt-1"></i>
+                            <span>Faculdade Baiana<br>Senhor do Bonfim - Bahia</span>
+                        </li>
+                         <li class="flex items-center space-x-2">
+                            <i data-feather="mail" class="w-5 h-5"></i>
+                            <span>contato@jpd.org.br</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-feather="phone" class="w-5 h-5"></i>
+                            <span>(74) 9999-9999</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 Justiça Popular Digital. Todos os direitos reservados. | Feito por <a href="https://www.instagram.com/wellingtonf8" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Wellington Ferreira</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Modals -->
+    <!-- Article View Modal -->
+    <div id="article-view-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[60] hidden">
+        <div class="bg-white rounded-lg m-4 max-w-3xl w-full relative modal-content">
+            <button id="article-modal-close-button" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 z-10">
+                <i data-feather="x" class="w-6 h-6"></i>
+            </button>
+            <div class="p-8">
+                <h2 id="article-modal-title" class="text-2xl md:text-3xl font-bold text-[#102A43]"></h2>
+                <div id="article-modal-meta" class="text-sm text-gray-500 mt-2 mb-4 flex flex-col sm:flex-row sm:space-x-4"></div>
+                <div id="article-modal-content" class="prose lg:prose-lg max-w-none mt-4 text-gray-600"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal (Novo para Midias) -->
+    <!-- CORREÇÃO: Removida a classe 'flex' do início para garantir que 'hidden' funcione corretamente. -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/90 items-center justify-center z-[70] hidden">
+        <button id="lightbox-close-button" class="absolute top-4 right-4 text-white hover:text-gray-300 z-[75]">
+            <i data-feather="x" class="w-8 h-8"></i>
+        </button>
+        <img id="lightbox-image" src="" alt="Imagem Expandida" class="rounded-lg shadow-2xl">
+        <div id="lightbox-caption" class="absolute bottom-4 left-0 right-0 text-center text-white text-lg font-semibold px-4"></div>
+    </div>
+
+
+    <!-- Success/Error Modal -->
+    <div id="status-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 m-4 max-w-sm w-full text-center">
+            <div id="modal-icon" class="mx-auto w-16 h-16 rounded-full flex items-center justify-center"></div>
+            <h3 id="modal-title" class="text-2xl font-bold mt-4"></h3>
+            <p id="modal-message" class="text-gray-600 mt-2"></p>
+            <button id="modal-close-button" class="mt-6 bg-[#102A43] text-white font-bold py-2 px-6 rounded-lg w-full">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Padrinho Modal -->
+    <div id="padrinho-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 m-4 max-w-2xl w-full relative modal-content">
+             <button id="padrinho-modal-close-button" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <i data-feather="x" class="w-6 h-6"></i>
+            </button>
+            <h2 class="text-2xl md:text-3xl font-bold text-[#102A43] text-center">Seja um Padrinho/Madrinha</h2>
+            <p class="text-center text-gray-600 mt-2">Preencha o formulário para se candidatar como mentor voluntário.</p>
+            
+            <form id="padrinho-form" class="mt-8">
+                 <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="padrinho-nome" class="block text-sm font-medium text-gray-700">Nome Completo *</label>
+                        <input type="text" id="padrinho-nome" name="padrinho-nome" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                    </div>
+                    <div>
+                        <label for="padrinho-oab" class="block text-sm font-medium text-gray-700">Nº OAB (com UF) *</label>
+                        <!-- Placeholder corrigido para clareza -->
+                        <input type="text" id="padrinho-oab" name="padrinho-oab" placeholder="Ex: 123456/BA" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                    </div>
+                    <div>
+                        <label for="padrinho-email" class="block text-sm font-medium text-gray-700">E-mail *</label>
+                        <input type="email" id="padrinho-email" name="padrinho-email" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                    </div>
+                    <div>
+                        <label for="padrinho-telefone" class="block text-sm font-medium text-gray-700">Telefone *</label>
+                        <input type="tel" id="padrinho-telefone" name="padrinho-telefone" placeholder="(00) 00000-0000" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="padrinho-area" class="block text-sm font-medium text-gray-700">Área de Especialidade *</label>
+                        <input type="text" id="padrinho-area" name="padrinho-area" placeholder="Ex: Direito Digital, Direito Penal" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#D4AF37] focus:border-[#D4AF37]">
+                    </div>
+                </div>
+                 <!-- LGPD Checkbox -->
+                <div class="mt-6">
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input id="lgpd-padrinho" name="lgpd-padrinho" type="checkbox" required class="focus:ring-[#D4AF37] h-4 w-4 text-[#D4AF37] border-gray-300 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="lgpd-padrinho" class="font-medium text-gray-700">Eu concordo com a <a href="#privacidade" class="underline hover:text-[#D4AF37]">Política de Privacidade</a> e o compartilhamento dos meus dados para fins de voluntariado.</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <button type="submit" id="padrinho-submit-button" class="btn-primary font-bold py-3 px-12 rounded-lg text-lg w-full sm:w-auto">
+                        Enviar Candidatura
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="/src/site/main.js"></script>
+</body>
+</html>

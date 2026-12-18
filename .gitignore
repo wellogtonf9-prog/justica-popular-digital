@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+.firebase/
+.netlify/
+*.log
+.DS_Store
+*.bak*
+serviceAccountKey*.json
+*-adminsdk-*.json
